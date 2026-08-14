@@ -1,0 +1,491 @@
+@charset "UTF-8";
+nav ul {
+  list-style: none;
+}
+nav ul li {
+  display: inline-block;
+}
+
+/* AQUÍ ABAJO PEGAS EL RESTO DE TU CSS ORIGINAL TAL CUAL */
+:root {
+  --color-primary: #d1a317;
+  --color-primary-hover: #b88e13;
+  --color-btn-bg: rgba(180, 72, 0, 0.7);
+  --color-white: #ffffff;
+  --color-dark: #1f1f1f;
+  --font-main: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  color: #333;
+}
+
+.colorBlanco {
+  color: var(--color-white);
+}
+
+/* ==========================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================== */
+.indexHeader {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(../proyectoDonas/img/indexHeaderBack.jpg);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.indexHeaderBtn {
+  background-color: var(--color-btn-bg);
+  color: var(--color-white);
+  padding: 10px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  border: 1px solid var(--color-white);
+  transition: background-color 0.3s ease;
+}
+
+.indexHeaderBtn:hover {
+  background-color: var(--color-primary);
+}
+
+/* ==========================================
+   3. HERO & SLIDER ANIMADO
+   ========================================== */
+.hero-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  z-index: 3;
+  padding: 0 20px;
+}
+
+.hero-contenido h1 {
+  font-size: clamp(3rem, 8vw, 8rem);
+  margin-bottom: 10px;
+  color: var(--color-white);
+}
+
+.hero-contenido h1.titulo-secundario {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.indexHeaderTitulo {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero-contenido p {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: var(--color-white);
+}
+
+.hero-botones {
+  display: flex;
+  gap: 15px;
+}
+
+.slider-animado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.slider-animado::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.slider-animado img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  opacity: 0;
+  animation: cambiarImagen 15s infinite;
+}
+
+.slider-animado img:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.slider-animado img:nth-child(2) {
+  animation-delay: 5s;
+}
+
+.slider-animado img:nth-child(3) {
+  animation-delay: 10s;
+}
+
+@keyframes cambiarImagen {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* ==========================================
+   4. SECCIÓN MAIN & CARRUSEL
+   ========================================== */
+.titulo-seccion {
+  text-align: center;
+  font-size: 2rem;
+  margin: 40px 0 20px 0;
+  color: var(--color-dark);
+}
+
+.carrusel-contenedor {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  height: 350px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.carrusel-contenedor input {
+  display: none;
+}
+
+.carrusel-slides {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carrusel-item {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.carrusel-item img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+
+.carrusel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--color-white);
+  background-color: rgba(5, 5, 5, 0.6);
+  padding: 15px;
+  border-radius: 4px;
+  width: 80%;
+  max-width: 400px;
+  z-index: 5;
+}
+
+.carrusel-caption h3 {
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+}
+
+.carrusel-caption p {
+  font-size: 1rem;
+}
+
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(160, 57, 57, 0.6);
+  color: var(--color-white);
+  border: none;
+  font-size: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: background-color 0.3s ease;
+}
+
+.carrusel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.btn-izq {
+  left: 15px;
+}
+
+.btn-der {
+  right: 15px;
+}
+
+#slide2:checked ~ .carrusel-slides {
+  transform: translateX(-50%);
+}
+
+/* ==========================================
+   5. PÁGINAS SECUNDARIAS (Grids)
+   ========================================== */
+/* Takeaway */
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.takeaway-grid img {
+  width: 100%;
+  height: 320px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 5px;
+}
+
+.takeaway-grid h2 {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+.badge-tiempo,
+.badge-precio {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  display: inline-block;
+  margin-right: 8px;
+  margin-top: 10px;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.badge-precio:hover,
+.badge-tiempo:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Giftcard */
+.giftcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.giftcard-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.giftcard-grid h2 {
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+/* Contacto */
+.contacto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.lista-contacto {
+  list-style: none;
+}
+
+.lista-contacto li {
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 3px solid var(--color-primary);
+}
+
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  font-size: 1rem;
+}
+
+.btn-enviar {
+  background: var(--color-primary);
+  border: none;
+  padding: 12px 30px;
+  width: -moz-fit-content;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  color: var(--color-dark);
+}
+
+/* Conocenos */
+.conocenos-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.conocenos-grid img {
+  width: 100%;
+  max-height: 500px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  margin-bottom: 30px;
+}
+
+.conocenos-texto {
+  max-width: 800px;
+  margin: 20px auto 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.conocenos-texto h2 {
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.conocenos-texto p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* ==========================================
+   6. FOOTER
+   ========================================== */
+footer {
+  background-color: rgb(204, 156, 110);
+  color: var(--color-white);
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  width: 100%;
+}
+
+.badge-PD {
+  background-color: transparent;
+  color: var(--color-dark);
+  padding: 1px 5px;
+  border: 2px solid var(--color-dark);
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* ==========================================
+   7. MEDIA QUERIES (ADAPTACIÓN MÓVIL)
+   ========================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+  .nav-menu {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .carrusel-contenedor {
+    height: 250px;
+  }
+  .carrusel-caption h3 {
+    font-size: 1.1rem;
+  }
+  .carrusel-caption p {
+    font-size: 0.85rem;
+  }
+}/*# sourceMappingURL=main.css.map */
